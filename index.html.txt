@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dakhila Viewer</title>
+
+<style>
+  /* Reset possible theme items */
+  html, body, * {
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+  body {
+    background-color: #daeeb8;
+    font-family: sans-serif;
+    overflow-x: hidden;
+  }
+  /* Hide common WP theme elements (safe selectors) */
+  header, footer, nav, .site-header, .site-footer, .main-navigation,
+  .wp-block-group, .wp-site-blocks, .entry-title, .entry-footer,
+  .widget-area, .page-title, .comments-area, .powered-by,
+  .site-info, .site-branding, .wp-block-template-part {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+  }
+
+  /* Center-top small print button */
+  .print-button {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #007bff;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .viewer-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding-top: 60px; /* space for button */
+  }
+
+  .viewer-container img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    display: block;
+  }
+
+  @media(max-width:600px){
+    .print-button {
+      padding: 5px 12px;
+      font-size: 13px;
+    }
+  }
+
+  @media print {
+    .print-button { display:none !important; }
+    body {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      margin: 0;
+    }
+    .viewer-container { padding: 0 !important; }
+    .viewer-container img {
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      width: 100% !important;
+      height: auto !important;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<a href="javascript:window.print()" class="print-button">🖨 প্রিন্ট</a>
+
+<div class="viewer-container">
+  <img src="https://www.dropbox.com/scl/fi/mzlztepew166n4d5b2dut/Dakhila.jpg?rlkey=3b5akkbv0idg5emlj82swqzf3&st=90dq82rs&raw=1" alt="Dakhila Document">
+</div>
+
+</body>
+</html>
